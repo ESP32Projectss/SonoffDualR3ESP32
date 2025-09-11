@@ -1,0 +1,162 @@
+\doxysection{Device\+Controller Class Reference}
+\hypertarget{class_device_controller}{}\label{class_device_controller}\index{DeviceController@{DeviceController}}
+
+
+Manages multiple channels of a Sonoff Dual R3 device.  
+
+
+
+
+{\ttfamily \#include $<$Device\+Controller.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_device_controller_a1dfd61b2eefbfc0f1d365c0a56da46ad}{Device\+Controller}} (Pin\+Number relay\+Pins\mbox{[}$\,$\mbox{]}, Pin\+Number led\+Pins\mbox{[}$\,$\mbox{]}, Pin\+Number switch\+Pins\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_device_controller}{Device\+Controller} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_device_controller_aff910a3cf0c46cfcdec2aab82fc90963}{turn\+All\+On}} ()
+\begin{DoxyCompactList}\small\item\em Turn all channels ON (relay + LED) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_device_controller_a0bd41b036c26dd4bd48fe2830ef8d637}{turn\+All\+Off}} ()
+\begin{DoxyCompactList}\small\item\em Turn all channels OFF (relay + LED) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_device_controller_aa7408e9280cf965c8af794ce7dc1eece}{toggle\+Channel}} (size\+\_\+t index)
+\begin{DoxyCompactList}\small\item\em Toggle a specific channel. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_device_controller_ab60bc39d701bfe2866f5346020cc47f3}{is\+Any\+On}} () const
+\begin{DoxyCompactList}\small\item\em Check if any channel is ON. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_device_controller_aef08af68073a2b027c014153847ffc4f}{get\+Channel\+Status}} (size\+\_\+t index) const
+\begin{DoxyCompactList}\small\item\em Get the status of a specific channel. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_device_controller_a4c58cee6b8facef513656d7447bba241}{is\+Switch\+Pressed}} (size\+\_\+t index) const
+\begin{DoxyCompactList}\small\item\em Check if the switch of a specific channel is pressed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages multiple channels of a Sonoff Dual R3 device. 
+
+This class controls all channels of the device, allowing batch operations (turn all on/off), toggle individual channels, and read the status of relays and switches. 
+
+\label{doc-constructors}
+\Hypertarget{class_device_controller_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_device_controller_a1dfd61b2eefbfc0f1d365c0a56da46ad}\index{DeviceController@{DeviceController}!DeviceController@{DeviceController}}
+\index{DeviceController@{DeviceController}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{DeviceController()}{DeviceController()}}
+{\footnotesize\ttfamily \label{class_device_controller_a1dfd61b2eefbfc0f1d365c0a56da46ad} 
+Device\+Controller\+::\+Device\+Controller (\begin{DoxyParamCaption}\item[{Pin\+Number}]{relay\+Pins}{\mbox{[}$\,$\mbox{]}, }\item[{Pin\+Number}]{led\+Pins}{\mbox{[}$\,$\mbox{]}, }\item[{Pin\+Number}]{switch\+Pins}{\mbox{[}$\,$\mbox{]}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_device_controller}{Device\+Controller} object. 
+
+\doxylink{class_device_controller}{Device\+Controller} constructor.
+
+Initializes all channels with the given pins.
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Pins} & Array of GPIO pins for the relays \\
+\hline
+{\em led\+Pins} & Array of GPIO pins for the LEDs \\
+\hline
+{\em switch\+Pins} & Array of GPIO pins for the switches\\
+\hline
+\end{DoxyParams}
+Initializes all channels using the provided relay, LED, and switch pins. 
+
+\label{doc-func-members}
+\Hypertarget{class_device_controller_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_device_controller_aef08af68073a2b027c014153847ffc4f}\index{DeviceController@{DeviceController}!getChannelStatus@{getChannelStatus}}
+\index{getChannelStatus@{getChannelStatus}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{getChannelStatus()}{getChannelStatus()}}
+{\footnotesize\ttfamily \label{class_device_controller_aef08af68073a2b027c014153847ffc4f} 
+bool Device\+Controller\+::get\+Channel\+Status (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{index}{}\end{DoxyParamCaption}) const}
+
+
+
+Get the status of a specific channel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index of the channel \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the channel is ON 
+
+false if the channel is OFF or index is invalid 
+\end{DoxyReturn}
+\Hypertarget{class_device_controller_ab60bc39d701bfe2866f5346020cc47f3}\index{DeviceController@{DeviceController}!isAnyOn@{isAnyOn}}
+\index{isAnyOn@{isAnyOn}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{isAnyOn()}{isAnyOn()}}
+{\footnotesize\ttfamily \label{class_device_controller_ab60bc39d701bfe2866f5346020cc47f3} 
+bool Device\+Controller\+::is\+Any\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if any channel is ON. 
+
+\begin{DoxyReturn}{Returns}
+true if at least one channel is ON 
+
+false if all channels are OFF 
+\end{DoxyReturn}
+\Hypertarget{class_device_controller_a4c58cee6b8facef513656d7447bba241}\index{DeviceController@{DeviceController}!isSwitchPressed@{isSwitchPressed}}
+\index{isSwitchPressed@{isSwitchPressed}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{isSwitchPressed()}{isSwitchPressed()}}
+{\footnotesize\ttfamily \label{class_device_controller_a4c58cee6b8facef513656d7447bba241} 
+bool Device\+Controller\+::is\+Switch\+Pressed (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{index}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if the switch of a specific channel is pressed. 
+
+Check if a switch of a specific channel is pressed.
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index of the channel \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the switch is pressed, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_device_controller_aa7408e9280cf965c8af794ce7dc1eece}\index{DeviceController@{DeviceController}!toggleChannel@{toggleChannel}}
+\index{toggleChannel@{toggleChannel}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{toggleChannel()}{toggleChannel()}}
+{\footnotesize\ttfamily \label{class_device_controller_aa7408e9280cf965c8af794ce7dc1eece} 
+void Device\+Controller\+::toggle\+Channel (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{index}{}\end{DoxyParamCaption})}
+
+
+
+Toggle a specific channel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index of the channel to toggle \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_device_controller_a0bd41b036c26dd4bd48fe2830ef8d637}\index{DeviceController@{DeviceController}!turnAllOff@{turnAllOff}}
+\index{turnAllOff@{turnAllOff}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{turnAllOff()}{turnAllOff()}}
+{\footnotesize\ttfamily \label{class_device_controller_a0bd41b036c26dd4bd48fe2830ef8d637} 
+void Device\+Controller\+::turn\+All\+Off (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Turn all channels OFF (relay + LED) 
+
+Turn all channels OFF. \Hypertarget{class_device_controller_aff910a3cf0c46cfcdec2aab82fc90963}\index{DeviceController@{DeviceController}!turnAllOn@{turnAllOn}}
+\index{turnAllOn@{turnAllOn}!DeviceController@{DeviceController}}
+\doxysubsubsection{\texorpdfstring{turnAllOn()}{turnAllOn()}}
+{\footnotesize\ttfamily \label{class_device_controller_aff910a3cf0c46cfcdec2aab82fc90963} 
+void Device\+Controller\+::turn\+All\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Turn all channels ON (relay + LED) 
+
+Turn all channels ON. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Device\+Controller.\+h\item 
+src/Device\+Controller.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,125 @@
+\doxysection{Led Class Reference}
+\hypertarget{class_led}{}\label{class_led}\index{Led@{Led}}
+
+
+Handles LED output.  
+
+
+
+
+{\ttfamily \#include $<$Led.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_led_a83df8590f8366fe579ba34d791b461b9}{Led}} (Pin\+Number pin, bool inverted=true)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_led}{Led} object. \end{DoxyCompactList}\item 
+\Hypertarget{class_led_a02561ef42927779f247c0ae714a89e9a}\label{class_led_a02561ef42927779f247c0ae714a89e9a} 
+void {\bfseries turn\+On} ()
+\begin{DoxyCompactList}\small\item\em Turn the LED on. \end{DoxyCompactList}\item 
+\Hypertarget{class_led_a3c581311221a0fedafdfb250a1f318ab}\label{class_led_a3c581311221a0fedafdfb250a1f318ab} 
+void {\bfseries turn\+Off} ()
+\begin{DoxyCompactList}\small\item\em Turn the LED off. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_led_a4f4d5ff6609d84f66aaf97544d783c93}{toggle}} ()
+\begin{DoxyCompactList}\small\item\em Toggle the LED state (on ↔ off). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_led_a7be584697c665f19a8b96ebf9b8ea130}{is\+On}} () const
+\begin{DoxyCompactList}\small\item\em Check if the LED is currently on. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_led_acca708dedbef77a7b9177d12842b71fb}{blink}} (int times, int delay\+Ms)
+\begin{DoxyCompactList}\small\item\em Blink the LED a given number of times. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles LED output. 
+
+This class abstracts LED output handling for the Sonoff Dual R3 device. It automatically manages the LED logic and supports inverted logic (useful when the LED is wired with pull-\/up resistors). 
+
+\label{doc-constructors}
+\Hypertarget{class_led_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_led_a83df8590f8366fe579ba34d791b461b9}\index{Led@{Led}!Led@{Led}}
+\index{Led@{Led}!Led@{Led}}
+\doxysubsubsection{\texorpdfstring{Led()}{Led()}}
+{\footnotesize\ttfamily \label{class_led_a83df8590f8366fe579ba34d791b461b9} 
+Led\+::\+Led (\begin{DoxyParamCaption}\item[{Pin\+Number}]{pin}{, }\item[{bool}]{inverted}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_led}{Led} object. 
+
+LED constructor.
+
+
+\begin{DoxyParams}{Parameters}
+{\em pin} & GPIO pin number connected to the LED \\
+\hline
+{\em inverted} & Set true if LED logic is inverted (default\+: true)\\
+\hline
+\end{DoxyParams}
+Initializes the LED pin as an output and sets its initial state to OFF. 
+
+\label{doc-func-members}
+\Hypertarget{class_led_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_led_acca708dedbef77a7b9177d12842b71fb}\index{Led@{Led}!blink@{blink}}
+\index{blink@{blink}!Led@{Led}}
+\doxysubsubsection{\texorpdfstring{blink()}{blink()}}
+{\footnotesize\ttfamily \label{class_led_acca708dedbef77a7b9177d12842b71fb} 
+void Led\+::blink (\begin{DoxyParamCaption}\item[{int}]{times}{, }\item[{int}]{delay\+Ms}{}\end{DoxyParamCaption})}
+
+
+
+Blink the LED a given number of times. 
+
+Blink the LED multiple times.
+
+
+\begin{DoxyParams}{Parameters}
+{\em times} & Number of times to blink \\
+\hline
+{\em delay\+Ms} & Delay in milliseconds between toggles\\
+\hline
+\end{DoxyParams}
+This method toggles the LED state back and forth with a delay between each toggle.
+
+
+\begin{DoxyParams}{Parameters}
+{\em times} & Number of times to blink \\
+\hline
+{\em delay\+Ms} & Delay in milliseconds between toggles \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_led_a7be584697c665f19a8b96ebf9b8ea130}\index{Led@{Led}!isOn@{isOn}}
+\index{isOn@{isOn}!Led@{Led}}
+\doxysubsubsection{\texorpdfstring{isOn()}{isOn()}}
+{\footnotesize\ttfamily \label{class_led_a7be584697c665f19a8b96ebf9b8ea130} 
+bool Led\+::is\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if the LED is currently on. 
+
+Check if the LED is currently ON.
+
+\begin{DoxyReturn}{Returns}
+true if the LED is on 
+
+false otherwise
+
+true if ON, false if OFF 
+\end{DoxyReturn}
+\Hypertarget{class_led_a4f4d5ff6609d84f66aaf97544d783c93}\index{Led@{Led}!toggle@{toggle}}
+\index{toggle@{toggle}!Led@{Led}}
+\doxysubsubsection{\texorpdfstring{toggle()}{toggle()}}
+{\footnotesize\ttfamily \label{class_led_a4f4d5ff6609d84f66aaf97544d783c93} 
+void Led\+::toggle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Toggle the LED state (on ↔ off). 
+
+Toggle the LED state. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Led.\+h\item 
+src/Led.\+cpp\end{DoxyCompactItemize}

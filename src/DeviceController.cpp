@@ -1,48 +1,73 @@
 #include "DeviceController.h"
 
-DeviceController::DeviceController(int relayPins[], int ledPins[], int switchPins[])
-    : channel{
-          Channel(relayPins[0], ledPins[0], switchPins[0]),
-          Channel(relayPins[1], ledPins[1], switchPins[1])}
+/**
+ * @brief DeviceController constructor.
+ *
+ * Initializes all channels using the provided relay, LED, and switch pins.
+ */
+DeviceController::DeviceController(PinNumber relayPins[], PinNumber ledPins[], PinNumber switchPins[])
 {
+    for (size_t i = 0; i < NUM_CHANNELS; ++i)
+    {
+        channel.emplace_back(relayPins[i], ledPins[i], switchPins[i]);
+    }
 }
 
+/**
+ * @brief Turn all channels ON.
+ */
 void DeviceController::turnAllOn()
 {
-    channel[0].turnOn();
-    channel[1].turnOn();
+    for (size_t i = 0; i < NUM_CHANNELS; ++i)
+        channel[i].turnOn();
 }
 
+/**
+ * @brief Turn all channels OFF.
+ */
 void DeviceController::turnAllOff()
 {
-    channel[0].turnOff();
-    channel[1].turnOff();
+    for (size_t i = 0; i < NUM_CHANNELS; ++i)
+        channel[i].turnOff();
 }
 
-void DeviceController::toggleChannel(int index)
+/**
+ * @brief Toggle a specific channel.
+ */
+void DeviceController::toggleChannel(size_t index)
 {
-    if (index < 0 || index >= 2)
+    if (index >= NUM_CHANNELS)
         return;
-
     channel[index].toggle();
 }
 
-bool DeviceController::isAnyOn()
+/**
+ * @brief Check if any channel is ON.
+ */
+bool DeviceController::isAnyOn() const
 {
-    return channel[0].isOn() || channel[1].isOn();
+    for (size_t i = 0; i < NUM_CHANNELS; ++i)
+        if (channel[i].isOn())
+            return true;
+    return false;
 }
 
-bool DeviceController::getChannelStatus(int index)
+/**
+ * @brief Get the status of a specific channel.
+ */
+bool DeviceController::getChannelStatus(size_t index) const
 {
-    if (index < 0 || index >= 2)
+    if (index >= NUM_CHANNELS)
         return false;
-    else
-        return channel[index].isOn();
+    return channel[index].isOn();
 }
-bool DeviceController::isSwitchPressed(int index)
+
+/**
+ * @brief Check if a switch of a specific channel is pressed.
+ */
+bool DeviceController::isSwitchPressed(size_t index) const
 {
-    if (index < 0 || index >= 2)
+    if (index >= NUM_CHANNELS)
         return false;
-    else
-        return channel[index].isSwitchPressed();
+    return channel[index].isSwitchPressed();
 }

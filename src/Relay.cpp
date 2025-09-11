@@ -1,32 +1,48 @@
-
-
 #include "Relay.h"
 
-Relay::Relay(int pin, bool inverted) : relayPin(pin), inverted(inverted), state(false)
+/**
+ * @brief Relay constructor.
+ *
+ * Initializes the relay pin as an output and sets its initial state to OFF.
+ */
+Relay::Relay(PinNumber pin, bool inverted)
+    : relayPin(pin), inverted(inverted), state(false)
 {
     pinMode(relayPin, OUTPUT);
-    digitalWrite(relayPin, inverted ? HIGH : LOW);
+    digitalWrite(relayPin, inverted ? HIGH : LOW); // OFF state
 }
 
+/**
+ * @brief Turn the relay on.
+ */
 void Relay::turnOn()
 {
     digitalWrite(relayPin, inverted ? LOW : HIGH);
     state = true;
 }
+
+/**
+ * @brief Turn the relay off.
+ */
 void Relay::turnOff()
 {
     digitalWrite(relayPin, inverted ? HIGH : LOW);
     state = false;
 }
+
+/**
+ * @brief Toggle the relay state.
+ */
 void Relay::toggle()
 {
-    if (state)
-        turnOff();
-
-    else
-        turnOn();
+    state ? turnOff() : turnOn();
 }
-bool Relay::isOn()
+
+/**
+ * @brief Check if the relay is currently ON.
+ * @return true if ON, false if OFF
+ */
+bool Relay::isOn() const
 {
     return state;
 }

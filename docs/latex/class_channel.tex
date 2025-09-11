@@ -1,0 +1,143 @@
+\doxysection{Channel Class Reference}
+\hypertarget{class_channel}{}\label{class_channel}\index{Channel@{Channel}}
+
+
+Represents a control channel consisting of a relay, LED, and switch.  
+
+
+
+
+{\ttfamily \#include $<$Channel.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_channel_a85d020e62ee3ba2ad24c4cb4358b4f3f}{Channel}} (Pin\+Number relay\+Pin, Pin\+Number led\+Pin, Pin\+Number switch\+Pin, bool relay\+Inverted=false, bool led\+Inverted=false, bool switch\+Inverted=true)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_channel}{Channel} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_channel_a8da6dae6f4f981bd568edd17da6837d0}{turn\+On}} ()
+\begin{DoxyCompactList}\small\item\em Turn the channel on (relay + LED). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_channel_a839b54f2fbfa269ace3c63eb54df8d92}{turn\+Off}} ()
+\begin{DoxyCompactList}\small\item\em Turn the channel off (relay + LED). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_channel_a57deca39d679773e74a521dbce2079d8}{toggle}} ()
+\begin{DoxyCompactList}\small\item\em Toggle the channel state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_channel_a80b6d8636abe4f768c1580e28b9f3175}{is\+On}} () const
+\begin{DoxyCompactList}\small\item\em Check if the channel is currently on. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_channel_ad84428317b458cce01e8168311854628}{is\+Switch\+Pressed}} () const
+\begin{DoxyCompactList}\small\item\em Check if the switch is pressed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a control channel consisting of a relay, LED, and switch. 
+
+A \doxylink{class_channel}{Channel} abstracts one controllable unit of the Sonoff Dual R3 device. Each channel includes\+:
+\begin{DoxyItemize}
+\item A relay to switch power on/off.
+\item An LED to indicate the channel state.
+\item A switch to manually control the channel.
+\end{DoxyItemize}
+
+The \doxylink{class_channel}{Channel} class synchronizes the relay and LED states and provides methods to interact with the hardware. 
+
+\label{doc-constructors}
+\Hypertarget{class_channel_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_channel_a85d020e62ee3ba2ad24c4cb4358b4f3f}\index{Channel@{Channel}!Channel@{Channel}}
+\index{Channel@{Channel}!Channel@{Channel}}
+\doxysubsubsection{\texorpdfstring{Channel()}{Channel()}}
+{\footnotesize\ttfamily \label{class_channel_a85d020e62ee3ba2ad24c4cb4358b4f3f} 
+Channel\+::\+Channel (\begin{DoxyParamCaption}\item[{Pin\+Number}]{relay\+Pin}{, }\item[{Pin\+Number}]{led\+Pin}{, }\item[{Pin\+Number}]{switch\+Pin}{, }\item[{bool}]{relay\+Inverted}{ = {\ttfamily false}, }\item[{bool}]{led\+Inverted}{ = {\ttfamily false}, }\item[{bool}]{switch\+Inverted}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_channel}{Channel} object. 
+
+\doxylink{class_channel}{Channel} constructor.
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Pin} & GPIO pin connected to the relay \\
+\hline
+{\em led\+Pin} & GPIO pin connected to the LED \\
+\hline
+{\em switch\+Pin} & GPIO pin connected to the switch \\
+\hline
+{\em relay\+Inverted} & True if relay logic is inverted (default\+: false) \\
+\hline
+{\em led\+Inverted} & True if LED logic is inverted (default\+: false) \\
+\hline
+{\em switch\+Inverted} & True if switch logic is inverted (default\+: true)\\
+\hline
+\end{DoxyParams}
+Initializes relay, LED, and switch objects with the provided pin numbers and inversion settings. 
+
+\label{doc-func-members}
+\Hypertarget{class_channel_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_channel_a80b6d8636abe4f768c1580e28b9f3175}\index{Channel@{Channel}!isOn@{isOn}}
+\index{isOn@{isOn}!Channel@{Channel}}
+\doxysubsubsection{\texorpdfstring{isOn()}{isOn()}}
+{\footnotesize\ttfamily \label{class_channel_a80b6d8636abe4f768c1580e28b9f3175} 
+bool Channel\+::is\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if the channel is currently on. 
+
+Check if the channel is ON.
+
+\begin{DoxyReturn}{Returns}
+true if relay is ON, false otherwise
+
+true if relay is ON 
+\end{DoxyReturn}
+\Hypertarget{class_channel_ad84428317b458cce01e8168311854628}\index{Channel@{Channel}!isSwitchPressed@{isSwitchPressed}}
+\index{isSwitchPressed@{isSwitchPressed}!Channel@{Channel}}
+\doxysubsubsection{\texorpdfstring{isSwitchPressed()}{isSwitchPressed()}}
+{\footnotesize\ttfamily \label{class_channel_ad84428317b458cce01e8168311854628} 
+bool Channel\+::is\+Switch\+Pressed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if the switch is pressed. 
+
+\begin{DoxyReturn}{Returns}
+true if pressed, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_channel_a57deca39d679773e74a521dbce2079d8}\index{Channel@{Channel}!toggle@{toggle}}
+\index{toggle@{toggle}!Channel@{Channel}}
+\doxysubsubsection{\texorpdfstring{toggle()}{toggle()}}
+{\footnotesize\ttfamily \label{class_channel_a57deca39d679773e74a521dbce2079d8} 
+void Channel\+::toggle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Toggle the channel state. 
+
+\doxylink{class_relay}{Relay} is toggled and LED is updated to match the relay state.
+
+\doxylink{class_relay}{Relay} state is toggled and LED updated accordingly. \Hypertarget{class_channel_a839b54f2fbfa269ace3c63eb54df8d92}\index{Channel@{Channel}!turnOff@{turnOff}}
+\index{turnOff@{turnOff}!Channel@{Channel}}
+\doxysubsubsection{\texorpdfstring{turnOff()}{turnOff()}}
+{\footnotesize\ttfamily \label{class_channel_a839b54f2fbfa269ace3c63eb54df8d92} 
+void Channel\+::turn\+Off (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Turn the channel off (relay + LED). 
+
+Turn the channel OFF (relay + LED). \Hypertarget{class_channel_a8da6dae6f4f981bd568edd17da6837d0}\index{Channel@{Channel}!turnOn@{turnOn}}
+\index{turnOn@{turnOn}!Channel@{Channel}}
+\doxysubsubsection{\texorpdfstring{turnOn()}{turnOn()}}
+{\footnotesize\ttfamily \label{class_channel_a8da6dae6f4f981bd568edd17da6837d0} 
+void Channel\+::turn\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Turn the channel on (relay + LED). 
+
+Turn the channel ON (relay + LED). 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Channel.\+h\item 
+src/Channel.\+cpp\end{DoxyCompactItemize}

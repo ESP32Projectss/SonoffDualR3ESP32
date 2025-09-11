@@ -4,35 +4,57 @@
 #include "Led.h"
 #include "config.h"
 
-int relayPins[2] = {RELAY1_PIN, RELAY2_PIN};
-int ledPins[2] = {LED1_PIN, LED2_PIN};
-int switchPins[2] = {SWITCH1_PIN, SWITCH2_PIN};
+/**
+ * @brief GPIO pins for relays, LEDs, and switches
+ */
+PinNumber relayPins[NUM_CHANNELS] = {RELAY1_PIN, RELAY2_PIN};
+PinNumber ledPins[NUM_CHANNELS] = {LED1_PIN, LED2_PIN};
+PinNumber switchPins[NUM_CHANNELS] = {SWITCH1_PIN, SWITCH2_PIN};
 
+/**
+ * @brief Device controller object managing all channels
+ */
 DeviceController device(relayPins, ledPins, switchPins);
-Button button(PUSH_BUTTON_PIN);
+
+/**
+ * @brief Reset button object
+ */
+Button resetButton(PUSH_BUTTON_PIN);
+
+/**
+ * @brief Status LED object
+ */
 Led statusLed(STATUS_LED_PIN);
 
+/**
+ * @brief Arduino setup function.
+ *
+ * Initializes serial communication and prints startup message.
+ */
 void setup()
 {
     Serial.begin(115200);
     Serial.println("Starting Sonoff Dual R3...");
 }
 
+/**
+ * @brief Arduino main loop.
+ *
+ * - Checks if any channel switch is pressed and toggles the corresponding channel.
+ * - Checks if reset button is pressed: turns all channels off, blinks status LED, and prints a message.
+ */
 void loop()
 {
-
-    if (device.isSwitchPressed(0))
+    for (size_t i = 0; i < NUM_CHANNELS; ++i)
     {
-        device.toggleChannel(0);
-        delay(250);
+        if (device.isSwitchPressed(i))
+        {
+            device.toggleChannel(i);
+            delay(250); // debounce for manual switches
+        }
     }
 
-    if (device.isSwitchPressed(1))
-    {
-        device.toggleChannel(1);
-        delay(250);
-    }
-    if (button.isPressed())
+    if (resetButton.isPressed())
     {
         if (device.isAnyOn())
         {
@@ -40,10 +62,7 @@ void loop()
             statusLed.turnOff();
             Serial.println("All devices turned OFF");
         }
-        for (int i = 0; i < 3; i++)
-        {
-            statusLed.toggle();
-            delay(20);
-        }
+
+        statusLed.blink(3, 20); // indicate reset button pressed
     }
 }

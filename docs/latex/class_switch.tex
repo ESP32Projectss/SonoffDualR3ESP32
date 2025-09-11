@@ -1,0 +1,82 @@
+\doxysection{Switch Class Reference}
+\hypertarget{class_switch}{}\label{class_switch}\index{Switch@{Switch}}
+
+
+Handles switch input.  
+
+
+
+
+{\ttfamily \#include $<$Switch.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_switch_aaaa7c0d69c2aada66e426648fd449940}{Switch}} (Pin\+Number pin, bool inverted=true)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_switch}{Switch} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_switch_a1472247e8e44aa47cc57a9cc296e936a}{is\+Pressed}} () const
+\begin{DoxyCompactList}\small\item\em Check if the switch is currently pressed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles switch input. 
+
+This class provides a simple abstraction for reading the state of a switch. It supports inverted logic, which is useful when the switch is wired with pull-\/up resistors. 
+
+\label{doc-constructors}
+\Hypertarget{class_switch_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_switch_aaaa7c0d69c2aada66e426648fd449940}\index{Switch@{Switch}!Switch@{Switch}}
+\index{Switch@{Switch}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{Switch()}{Switch()}}
+{\footnotesize\ttfamily \label{class_switch_aaaa7c0d69c2aada66e426648fd449940} 
+Switch\+::\+Switch (\begin{DoxyParamCaption}\item[{Pin\+Number}]{pin}{, }\item[{bool}]{inverted}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_switch}{Switch} object. 
+
+\doxylink{class_switch}{Switch} constructor.
+
+
+\begin{DoxyParams}{Parameters}
+{\em pin} & GPIO pin number connected to the switch \\
+\hline
+{\em inverted} & Set true if switch logic is inverted (default\+: true)\\
+\hline
+\end{DoxyParams}
+Initializes the switch pin as an input with pull-\/up enabled. 
+
+\label{doc-func-members}
+\Hypertarget{class_switch_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_switch_a1472247e8e44aa47cc57a9cc296e936a}\index{Switch@{Switch}!isPressed@{isPressed}}
+\index{isPressed@{isPressed}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{isPressed()}{isPressed()}}
+{\footnotesize\ttfamily \label{class_switch_a1472247e8e44aa47cc57a9cc296e936a} 
+bool Switch\+::is\+Pressed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if the switch is currently pressed. 
+
+Check if the switch is pressed.
+
+\begin{DoxyReturn}{Returns}
+true if pressed, 
+
+false otherwise
+\end{DoxyReturn}
+Reads the pin state and applies inversion if needed.
+
+\begin{DoxyReturn}{Returns}
+true if the switch is pressed 
+
+false otherwise 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Switch.\+h\item 
+src/Switch.\+cpp\end{DoxyCompactItemize}

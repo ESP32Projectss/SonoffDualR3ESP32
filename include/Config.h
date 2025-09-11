@@ -1,3 +1,12 @@
+/**
+ * @file Config.h
+ * @brief Contains global project configuration constants and pin assignments.
+ *
+ * This file defines:
+ * - Project version string
+ * - Hardware pin mappings for status LED, push button, relays, LEDs, and switches
+ * - Number of supported channels
+ */
 #ifndef CONFIG_H
 #define CONFIG_H
 
@@ -11,5 +20,7 @@
 #define LED2_PIN 14
 #define SWITCH1_PIN 32
 #define SWITCH2_PIN 33
+
+#define NUM_CHANNELS 2
 
 #endif

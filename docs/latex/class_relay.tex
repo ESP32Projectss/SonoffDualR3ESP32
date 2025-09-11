@@ -1,0 +1,95 @@
+\doxysection{Relay Class Reference}
+\hypertarget{class_relay}{}\label{class_relay}\index{Relay@{Relay}}
+
+
+Controls a relay output.  
+
+
+
+
+{\ttfamily \#include $<$Relay.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_relay_aff4703e432b0ca4fe291ac40c08f4b26}{Relay}} (Pin\+Number pin, bool inverted=true)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_relay}{Relay} object. \end{DoxyCompactList}\item 
+\Hypertarget{class_relay_aa4d65aae6e7eca430c04ad3b850a689a}\label{class_relay_aa4d65aae6e7eca430c04ad3b850a689a} 
+void {\bfseries turn\+On} ()
+\begin{DoxyCompactList}\small\item\em Turn the relay on. \end{DoxyCompactList}\item 
+\Hypertarget{class_relay_a92b84df8e8765ecc03e87d74e436936d}\label{class_relay_a92b84df8e8765ecc03e87d74e436936d} 
+void {\bfseries turn\+Off} ()
+\begin{DoxyCompactList}\small\item\em Turn the relay off. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_relay_ad37d4481c9c5b74f0033564e916f4915}{toggle}} ()
+\begin{DoxyCompactList}\small\item\em Toggle the relay state (on ↔ off). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_relay_a20086b2cc55a0a0ae7caba2756869edf}{is\+On}} () const
+\begin{DoxyCompactList}\small\item\em Check if the relay is currently on. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Controls a relay output. 
+
+This class abstracts relay output handling for the Sonoff Dual R3 device. It supports inverted logic (useful when the relay is active-\/low) and provides methods to turn the relay on, off, or toggle its state. 
+
+\label{doc-constructors}
+\Hypertarget{class_relay_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_relay_aff4703e432b0ca4fe291ac40c08f4b26}\index{Relay@{Relay}!Relay@{Relay}}
+\index{Relay@{Relay}!Relay@{Relay}}
+\doxysubsubsection{\texorpdfstring{Relay()}{Relay()}}
+{\footnotesize\ttfamily \label{class_relay_aff4703e432b0ca4fe291ac40c08f4b26} 
+Relay\+::\+Relay (\begin{DoxyParamCaption}\item[{Pin\+Number}]{pin}{, }\item[{bool}]{inverted}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_relay}{Relay} object. 
+
+\doxylink{class_relay}{Relay} constructor.
+
+
+\begin{DoxyParams}{Parameters}
+{\em pin} & GPIO pin number connected to the relay \\
+\hline
+{\em inverted} & Set true if relay logic is inverted (default\+: true)\\
+\hline
+\end{DoxyParams}
+Initializes the relay pin as an output and sets its initial state to OFF. 
+
+\label{doc-func-members}
+\Hypertarget{class_relay_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_relay_a20086b2cc55a0a0ae7caba2756869edf}\index{Relay@{Relay}!isOn@{isOn}}
+\index{isOn@{isOn}!Relay@{Relay}}
+\doxysubsubsection{\texorpdfstring{isOn()}{isOn()}}
+{\footnotesize\ttfamily \label{class_relay_a20086b2cc55a0a0ae7caba2756869edf} 
+bool Relay\+::is\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if the relay is currently on. 
+
+Check if the relay is currently ON.
+
+\begin{DoxyReturn}{Returns}
+true if the relay is on 
+
+false otherwise
+
+true if ON, false if OFF 
+\end{DoxyReturn}
+\Hypertarget{class_relay_ad37d4481c9c5b74f0033564e916f4915}\index{Relay@{Relay}!toggle@{toggle}}
+\index{toggle@{toggle}!Relay@{Relay}}
+\doxysubsubsection{\texorpdfstring{toggle()}{toggle()}}
+{\footnotesize\ttfamily \label{class_relay_ad37d4481c9c5b74f0033564e916f4915} 
+void Relay\+::toggle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Toggle the relay state (on ↔ off). 
+
+Toggle the relay state. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Relay.\+h\item 
+src/Relay.\+cpp\end{DoxyCompactItemize}

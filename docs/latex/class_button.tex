@@ -1,0 +1,77 @@
+\doxysection{Button Class Reference}
+\hypertarget{class_button}{}\label{class_button}\index{Button@{Button}}
+
+
+Handles button input with debounce support.  
+
+
+
+
+{\ttfamily \#include $<$Button.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_button_a260955714eefe648e6c6f5342f2cbd01}{Button}} (Pin\+Number pin, bool inverted=true)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_button}{Button} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_button_a143f0a274b03d2bede8a84e37cd43dc7}{is\+Pressed}} ()
+\begin{DoxyCompactList}\small\item\em Check if the button has been pressed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles button input with debounce support. 
+
+This class abstracts button input handling for the Sonoff Dual R3 device. It automatically manages debounce logic and supports inverted logic (useful when the button is wired with pull-\/up resistors). 
+
+\label{doc-constructors}
+\Hypertarget{class_button_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_button_a260955714eefe648e6c6f5342f2cbd01}\index{Button@{Button}!Button@{Button}}
+\index{Button@{Button}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{Button()}{Button()}}
+{\footnotesize\ttfamily \label{class_button_a260955714eefe648e6c6f5342f2cbd01} 
+Button\+::\+Button (\begin{DoxyParamCaption}\item[{Pin\+Number}]{pin}{, }\item[{bool}]{inverted}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_button}{Button} object. 
+
+\doxylink{class_button}{Button} constructor.
+
+
+\begin{DoxyParams}{Parameters}
+{\em pin} & GPIO pin number connected to the button \\
+\hline
+{\em inverted} & Set true if button logic is inverted (default\+: true)\\
+\hline
+\end{DoxyParams}
+Initializes the button pin as an input with pull-\/up resistor if required. 
+
+\label{doc-func-members}
+\Hypertarget{class_button_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_button_a143f0a274b03d2bede8a84e37cd43dc7}\index{Button@{Button}!isPressed@{isPressed}}
+\index{isPressed@{isPressed}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{isPressed()}{isPressed()}}
+{\footnotesize\ttfamily \label{class_button_a143f0a274b03d2bede8a84e37cd43dc7} 
+bool Button\+::is\+Pressed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Check if the button has been pressed. 
+
+Check if the button is pressed (with debounce).
+
+Handles debouncing internally. Returns true only once per press when the button transitions from not pressed to pressed.
+
+\begin{DoxyReturn}{Returns}
+true if the button was pressed 
+
+false otherwise
+\end{DoxyReturn}
+This method applies a debounce algorithm to filter out noise when pressing or releasing the button. It returns {\ttfamily true} only on a valid button press event. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Button.\+h\item 
+src/Button.\+cpp\end{DoxyCompactItemize}

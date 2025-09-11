@@ -1,0 +1,36 @@
+\doxysection{Channel.\+h}
+\hypertarget{_channel_8h_source}{}\label{_channel_8h_source}\index{include/Channel.h@{include/Channel.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CHANNEL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CHANNEL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Relay.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}Led.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Switch.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_channel_a85d020e62ee3ba2ad24c4cb4358b4f3f}{Channel}}}
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{class_relay}{Relay}}\ relay;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{class_led}{Led}}\ led;\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{class_switch}{Switch}}\ switchButton;\ }
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{class_channel_a85d020e62ee3ba2ad24c4cb4358b4f3f}{Channel}}(PinNumber\ relayPin,\ PinNumber\ ledPin,\ PinNumber\ switchPin,}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ relayInverted\ =\ \textcolor{keyword}{false},\ \textcolor{keywordtype}{bool}\ ledInverted\ =\ \textcolor{keyword}{false},\ \textcolor{keywordtype}{bool}\ switchInverted\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_channel_a8da6dae6f4f981bd568edd17da6837d0}{turnOn}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_channel_a839b54f2fbfa269ace3c63eb54df8d92}{turnOff}}();}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_channel_a57deca39d679773e74a521dbce2079d8}{toggle}}();}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_channel_a80b6d8636abe4f768c1580e28b9f3175}{isOn}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_channel_ad84428317b458cce01e8168311854628}{isSwitchPressed}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00070\ \};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
